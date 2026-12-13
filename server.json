@@ -3,8 +3,17 @@
   "name": "io.github.miOS99/specjalista-od-allegro-mcp",
   "title": "Specjalista od Allegro MCP",
   "description": "Connects ChatGPT, Claude and Grok to your Allegro seller account and Allegro Ads. Remote, OAuth.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://toolbox.vsprint.pl/mcp",
+  "icons": [
+    {
+      "src": "https://toolbox.vsprint.pl/vs-logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "500x500"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/miOS99/specjalista-od-allegro-mcp",
     "source": "github"
