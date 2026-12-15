@@ -23,7 +23,7 @@ Main capabilities:
 - **Ad results** (`wyniki`): cost, sales and clicks from Allegro Ads for the whole account, each day and each ad group.
 - **Campaigns and ad groups** (`reklamy`): budgets, bids and the offers that are advertised.
 - **Offers and stock** (`oferty`): price, stock, units sold, status and visits for each offer.
-- **Account data** (`sprawdz`): read-only access to account data such as orders and returns, without buyer data.
+- **Account data** (`sprawdz`): read-only access to account data such as orders and returns, with directly identifying buyer fields excluded from those results.
 - **Safe changes, only in a profile with editing enabled and with your approval:** every change is shown first as a preview and runs only after you approve it. Every action is written to a log.
 
 ### How to connect
@@ -49,8 +49,8 @@ For clients that read a configuration file:
 Privacy, terms and data processing: [Privacy policy](https://toolbox.vsprint.pl/mcp/polityka-prywatnosci), [Terms](https://toolbox.vsprint.pl/mcp/regulamin), [Data processing agreement](https://toolbox.vsprint.pl/mcp/umowa-powierzenia). The free reader cannot make any changes. Allegro Analytics reports, including marketplace-wide rankings, are not available through this MCP.
 
 - You sign in directly at Allegro. The server never sees your Allegro password.
-- Orders and returns reach the assistant without buyer personal data.
-- Buyer messages are not read by this connector.
+- The assistant's order and return results exclude directly identifying buyer fields, such as names, addresses, email addresses and phone numbers. Order and shipment identifiers can remain, so the results are not fully anonymous.
+- The dedicated buyer Messages module is currently disabled. Where disputes and complaints are available, the assistant sees selected structured details such as status, requested resolution, amounts and timestamps, not the free-text conversation.
 - In a profile with editing enabled, every change needs a preview and your approval. Every action is written to a log.
 - You can revoke access at any time in Allegro: My account, then Connected applications.
 
@@ -66,7 +66,7 @@ No. You sign in with your Allegro account. A separate access key is available on
 No. The free reader cannot make any changes. In a profile with editing enabled, every change is shown as a preview first and runs only after you approve it.
 
 **Does the assistant see my buyers' data?**
-No. Orders and returns come without buyer personal data. Buyer messages are not read.
+Direct buyer identifiers such as names and contact details are excluded from order and return results. Order and shipment identifiers may still be visible to the assistant. The buyer Messages module is disabled; dispute and complaint reads can show selected structured details, but not free text.
 
 ### Contact
 
@@ -85,7 +85,7 @@ Główne możliwości:
 - **Wyniki reklam** (`wyniki`): koszt, sprzedaż i kliknięcia z Allegro Ads dla całego konta, każdego dnia i każdej grupy reklam.
 - **Kampanie i grupy reklam** (`reklamy`): budżety, stawki i oferty, które są w reklamie.
 - **Oferty i stany** (`oferty`): cena, stan magazynowy, liczba sprzedanych sztuk, status i odwiedziny każdej oferty.
-- **Dane konta** (`sprawdz`): odczyt danych konta, na przykład zamówień i zwrotów, bez danych kupujących.
+- **Dane konta** (`sprawdz`): odczyt danych konta, na przykład zamówień i zwrotów, z pominięciem pól bezpośrednio identyfikujących kupującego w tych wynikach.
 - **Bezpieczne zmiany tylko w trybie z edycją i za Twoją zgodą:** każdą zmianę asystent najpierw pokazuje w podglądzie i wprowadza dopiero po Twojej zgodzie. Dziennik zapisuje każde działanie.
 
 ### Jak podłączyć
@@ -101,8 +101,8 @@ Plik ustawień wygląda tak samo jak w części angielskiej powyżej.
 Dokumenty usługi: [Polityka prywatności](https://toolbox.vsprint.pl/mcp/polityka-prywatnosci), [Regulamin](https://toolbox.vsprint.pl/mcp/regulamin), [Umowa powierzenia](https://toolbox.vsprint.pl/mcp/umowa-powierzenia). Darmowy czytelnik nie może wprowadzać zmian. MCP nie udostępnia raportów Allegro Analytics, w tym rankingów całego rynku.
 
 - Logujesz się bezpośrednio w Allegro, więc serwer nie widzi Twojego hasła.
-- Zamówienia i zwroty trafiają do asystenta bez danych kupujących.
-- Łącznik nie odczytuje wiadomości od kupujących.
+- W wynikach zamówień i zwrotów asystent nie dostaje pól bezpośrednio identyfikujących kupującego, takich jak imię i nazwisko, adres, e-mail czy telefon. Numery zamówień i przesyłek mogą pozostać, więc wyniki nie są w pełni anonimowe.
+- Osobny moduł Wiadomości od kupujących jest obecnie wyłączony. Jeśli dany dostęp obejmuje dyskusje i reklamacje, asystent widzi wybrane pola, np. status, oczekiwanie kupującego, kwotę lub datę, ale nie swobodną treść rozmowy.
 - W trybie z edycją każda zmiana wymaga podglądu i Twojej zgody, a dziennik zapisuje każde działanie.
 - Dostęp odbierzesz w każdej chwili w Allegro: wejdź w Moje konto, a potem w Powiązane aplikacje.
 
@@ -118,7 +118,7 @@ Nie. Logujesz się kontem Allegro. Osobny klucz dostępu jest potrzebny tylko w 
 Nie. Darmowy czytelnik nie może wprowadzać zmian. W trybie z edycją każdą zmianę najpierw pokazuje w podglądzie i wprowadza dopiero po Twojej zgodzie.
 
 **Czy asystent widzi dane moich kupujących?**
-Nie. Zamówienia i zwroty przychodzą bez danych kupujących. Łącznik nie odczytuje wiadomości od kupujących.
+W wynikach zamówień i zwrotów ukrywamy imię i nazwisko kupującego oraz jego dane kontaktowe. Asystent może nadal widzieć numery zamówień i przesyłek. Moduł Wiadomości jest wyłączony, a odczyty dyskusji i reklamacji pokazują tylko wybrane pola, bez swobodnego tekstu.
 
 ### Kontakt
 
