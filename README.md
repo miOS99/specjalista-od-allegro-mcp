@@ -3,7 +3,8 @@
 **EN:** Remote MCP server that connects ChatGPT, Claude, Grok and other AI assistants to your Allegro seller account and Allegro Ads.
 **PL:** Zdalny serwer MCP, który podłącza ChatGPT, Claude, Grok i innych asystentów AI do Twojego konta Allegro i Allegro Ads.
 
-- Endpoint: `https://toolbox.vsprint.pl/mcp`
+- Free read-only endpoint: `https://toolbox.vsprint.pl/mcp/czytelnik`
+- General endpoint: `https://toolbox.vsprint.pl/mcp`
 - Documentation page: [toolbox.vsprint.pl/mcp](https://toolbox.vsprint.pl/mcp)
 - Transport: MCP over HTTP (Streamable HTTP) with OAuth 2.1 and sign-in at Allegro
 - Market: Allegro.pl (Poland)
@@ -23,13 +24,13 @@ Main capabilities:
 - **Campaigns and ad groups** (`reklamy`): budgets, bids and the offers that are advertised.
 - **Offers and stock** (`oferty`): price, stock, units sold, status and visits for each offer.
 - **Account data** (`sprawdz`): read-only access to account data such as orders and returns, without buyer data.
-- **Safe changes, only with your approval:** every change is shown first as a preview and runs only after you approve it. Every action is written to a log.
+- **Safe changes, only in a profile with editing enabled and with your approval:** every change is shown first as a preview and runs only after you approve it. Every action is written to a log.
 
 ### How to connect
 
 The server is a remote MCP server. You do not install anything.
 
-In your AI assistant (for example ChatGPT, Claude or Grok), add a remote MCP server with the URL `https://toolbox.vsprint.pl/mcp`. When the assistant opens the login page, sign in at Allegro with OAuth. The exact menu names depend on the assistant and its version, so check its documentation for adding a remote MCP server (custom connector).
+In your AI assistant (for example ChatGPT, Claude or Grok), add a remote MCP server with the free read-only URL `https://toolbox.vsprint.pl/mcp/czytelnik`. When the assistant opens the login page, sign in at Allegro with OAuth. The exact menu names depend on the assistant and its version, so check its documentation for adding a remote MCP server (custom connector).
 
 For clients that read a configuration file:
 
@@ -37,7 +38,7 @@ For clients that read a configuration file:
 {
   "mcpServers": {
     "specjalista-od-allegro": {
-      "url": "https://toolbox.vsprint.pl/mcp"
+      "url": "https://toolbox.vsprint.pl/mcp/czytelnik"
     }
   }
 }
@@ -45,10 +46,12 @@ For clients that read a configuration file:
 
 ### Privacy and security
 
+Privacy, terms and data processing: [Privacy policy](https://toolbox.vsprint.pl/mcp/polityka-prywatnosci), [Terms](https://toolbox.vsprint.pl/mcp/regulamin), [Data processing agreement](https://toolbox.vsprint.pl/mcp/umowa-powierzenia). The free reader cannot make any changes. Allegro Analytics reports, including marketplace-wide rankings, are not available through this MCP.
+
 - You sign in directly at Allegro. The server never sees your Allegro password.
 - Orders and returns reach the assistant without buyer personal data.
-- Buyer messages are read only when you allow it, and even then without e-mail addresses or phone numbers.
-- Every change needs a preview and your approval. Every action is written to a log.
+- Buyer messages are not read by this connector.
+- In a profile with editing enabled, every change needs a preview and your approval. Every action is written to a log.
 - You can revoke access at any time in Allegro: My account, then Connected applications.
 
 ### FAQ
@@ -60,10 +63,10 @@ Any assistant that supports remote MCP servers with OAuth sign-in, including Cha
 No. You sign in with your Allegro account. A separate access key is available only for clients that cannot use OAuth.
 
 **Can the assistant change my account without asking?**
-No. Every change is shown as a preview first and runs only after you approve it.
+No. The free reader cannot make any changes. In a profile with editing enabled, every change is shown as a preview first and runs only after you approve it.
 
 **Does the assistant see my buyers' data?**
-No. Orders and returns come without buyer personal data. Buyer messages are visible only if you allow it, and even then without e-mail addresses or phone numbers.
+No. Orders and returns come without buyer personal data. Buyer messages are not read.
 
 ### Contact
 
@@ -83,22 +86,24 @@ Główne możliwości:
 - **Kampanie i grupy reklam** (`reklamy`): budżety, stawki i oferty, które są w reklamie.
 - **Oferty i stany** (`oferty`): cena, stan magazynowy, liczba sprzedanych sztuk, status i odwiedziny każdej oferty.
 - **Dane konta** (`sprawdz`): odczyt danych konta, na przykład zamówień i zwrotów, bez danych kupujących.
-- **Bezpieczne zmiany tylko za Twoją zgodą:** każdą zmianę asystent najpierw pokazuje w podglądzie i wprowadza dopiero po Twojej zgodzie. Dziennik zapisuje każde działanie.
+- **Bezpieczne zmiany tylko w trybie z edycją i za Twoją zgodą:** każdą zmianę asystent najpierw pokazuje w podglądzie i wprowadza dopiero po Twojej zgodzie. Dziennik zapisuje każde działanie.
 
 ### Jak podłączyć
 
 To zdalny serwer MCP, więc niczego nie instalujesz.
 
-W swoim asystencie AI (na przykład ChatGPT, Claude albo Grok) dodaj zdalny serwer MCP z adresem `https://toolbox.vsprint.pl/mcp`. Gdy asystent otworzy stronę logowania, zaloguj się w Allegro przez OAuth. Nazwy menu zależą od asystenta i jego wersji, więc sposób dodania zdalnego serwera MCP (własnego łącznika) sprawdź w jego dokumentacji.
+W swoim asystencie AI (na przykład ChatGPT, Claude albo Grok) dodaj zdalny serwer MCP z darmowym adresem tylko do odczytu `https://toolbox.vsprint.pl/mcp/czytelnik`. Gdy asystent otworzy stronę logowania, zaloguj się w Allegro przez OAuth. Nazwy menu zależą od asystenta i jego wersji, więc sposób dodania zdalnego serwera MCP (własnego łącznika) sprawdź w jego dokumentacji.
 
 Plik ustawień wygląda tak samo jak w części angielskiej powyżej.
 
 ### Prywatność i bezpieczeństwo
 
+Dokumenty usługi: [Polityka prywatności](https://toolbox.vsprint.pl/mcp/polityka-prywatnosci), [Regulamin](https://toolbox.vsprint.pl/mcp/regulamin), [Umowa powierzenia](https://toolbox.vsprint.pl/mcp/umowa-powierzenia). Darmowy czytelnik nie może wprowadzać zmian. MCP nie udostępnia raportów Allegro Analytics, w tym rankingów całego rynku.
+
 - Logujesz się bezpośrednio w Allegro, więc serwer nie widzi Twojego hasła.
 - Zamówienia i zwroty trafiają do asystenta bez danych kupujących.
-- Wiadomości od kupujących asystent czyta tylko wtedy, gdy sam na to pozwolisz, a nawet wtedy nie widzi w nich adresu e-mail ani numeru telefonu.
-- Każda zmiana wymaga podglądu i Twojej zgody, a dziennik zapisuje każde działanie.
+- Łącznik nie odczytuje wiadomości od kupujących.
+- W trybie z edycją każda zmiana wymaga podglądu i Twojej zgody, a dziennik zapisuje każde działanie.
 - Dostęp odbierzesz w każdej chwili w Allegro: wejdź w Moje konto, a potem w Powiązane aplikacje.
 
 ### Najczęstsze pytania
@@ -110,10 +115,10 @@ Z każdym asystentem, który obsługuje zdalne serwery MCP z logowaniem OAuth, m
 Nie. Logujesz się kontem Allegro. Osobny klucz dostępu jest potrzebny tylko w aplikacjach, które nie obsługują OAuth.
 
 **Czy asystent zmieni coś na koncie bez pytania?**
-Nie. Każdą zmianę najpierw pokazuje w podglądzie i wprowadza dopiero po Twojej zgodzie.
+Nie. Darmowy czytelnik nie może wprowadzać zmian. W trybie z edycją każdą zmianę najpierw pokazuje w podglądzie i wprowadza dopiero po Twojej zgodzie.
 
 **Czy asystent widzi dane moich kupujących?**
-Nie. Zamówienia i zwroty przychodzą bez danych kupujących. Wiadomości od kupujących zobaczy tylko wtedy, gdy na to pozwolisz, i nadal bez adresu e-mail i numeru telefonu.
+Nie. Zamówienia i zwroty przychodzą bez danych kupujących. Łącznik nie odczytuje wiadomości od kupujących.
 
 ### Kontakt
 
